@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burmese Calendar - မြန်မာပြက္ခဒိန်</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .calendar-container {
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 60px;
+            border: 3px solid #000000;
+            box-shadow: 12px 12px 0px #000000;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .month-year {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #000000;
+        }
+
+        .nav-btn {
+            background: #ffffff;
+            color: #000000;
+            border: 3px solid #000000;
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: #000000;
+            color: #ffffff;
+            transform: scale(1.05);
+        }
+
+        .weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .weekday {
+            text-align: center;
+            font-weight: bold;
+            color: #000000;
+            padding: 12px 0;
+            border-bottom: 2px solid #000000;
+        }
+
+        .days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+
+        .day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            border: 2px solid #000000;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1em;
+            color: #000000;
+        }
+
+        .day:hover {
+            background: #000000;
+            color: #ffffff;
+        }
+
+        .day.other-month {
+            color: #999999;
+            border-color: #cccccc;
+        }
+
+        .day.today {
+            background: #000000;
+            color: #ffffff;
+            font-weight: bold;
+            border-color: #000000;
+        }
+
+        .today-info {
+            margin-top: 35px;
+            padding: 30px;
+            background: #ffffff;
+            border: 3px solid #000000;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .today-info .label {
+            font-size: 0.9em;
+            color: #666666;
+            margin-bottom: 8px;
+        }
+
+        .today-info .value {
+            font-size: 1.2em;
+            color: #000000;
+            font-weight: 600;
+        }
+
+        @media (max-width: 500px) {
+            .calendar-container {
+                padding: 20px;
+            }
+            .day {
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="calendar-container">
+        <div class="calendar-header">
+            <button class="nav-btn" onclick="previousMonth()">‹</button>
+            <div class="month-year" id="monthYear"></div>
+            <button class="nav-btn" onclick="nextMonth()">›</button>
+        </div>
+
+        <div class="weekdays">
+            <div class="weekday">တနင်္ဂနွေ</div>
+            <div class="weekday">တနင်္လာ</div>
+            <div class="weekday">အင်္ဂါ</div>
+            <div class="weekday">ဗုဒ္ဓဟူး</div>
+            <div class="weekday">ကြာသပတေး</div>
+            <div class="weekday">သောကြာ</div>
+            <div class="weekday">စနေ</div>
+        </div>
+
+        <div class="days" id="days"></div>
+
+        <div class="today-info">
+            <div class="label">ယနေ့ ရက်စွဲ</div>
+            <div class="value" id="todayDate"></div>
+        </div>
+    </div>
+
+    <script>
+        const burmeseMonths = [
+            'ဇန်နဝါရီ', 'ဖေဖော်ဝါရီ', 'မတ်', 'ဧပြီ', 'မေ', 'ဇွန်',
+            'ဇူလိုင်', 'သြဂုတ်', 'စက်တင်ဘာ', 'အောက်တိုဘာ', 'နိုဝင်ဘာ', 'ဒီဇင်ဘာ'
+        ];
+
+        const burmeseDays = [
+            'တနင်္ဂနွေ', 'တနင်္လာ', 'အင်္ဂါ', 'ဗုဒ္ဓဟူး', 'ကြာသပတေး', 'သောကြာ', 'စနေ'
+        ];
+
+        let currentDate = new Date();
+        let currentMonth = currentDate.getMonth();
+        let currentYear = currentDate.getFullYear();
+
+        function renderCalendar() {
+            const firstDay = new Date(currentYear, currentMonth, 1);
+            const lastDay = new Date(currentYear, currentMonth + 1, 0);
+            const prevLastDay = new Date(currentYear, currentMonth, 0);
+
+            const firstDayIndex = firstDay.getDay();
+            const lastDayDate = lastDay.getDate();
+            const prevLastDayDate = prevLastDay.getDate();
+
+            // Update header
+            document.getElementById('monthYear').textContent =
+                `${burmeseMonths[currentMonth]} ${currentYear}`;
+
+            // Clear days
+            const daysContainer = document.getElementById('days');
+            daysContainer.innerHTML = '';
+
+            // Previous month days
+            for (let i = firstDayIndex; i > 0; i--) {
+                const dayDiv = document.createElement('div');
+                dayDiv.className = 'day other-month';
+                dayDiv.textContent = prevLastDayDate - i + 1;
+                daysContainer.appendChild(dayDiv);
+            }
+
+            // Current month days
+            const today = new Date();
+            for (let i = 1; i <= lastDayDate; i++) {
+                const dayDiv = document.createElement('div');
+                dayDiv.className = 'day';
+
+                if (i === today.getDate() &&
+                    currentMonth === today.getMonth() &&
+                    currentYear === today.getFullYear()) {
+                    dayDiv.classList.add('today');
+                }
+
+                dayDiv.textContent = i;
+                daysContainer.appendChild(dayDiv);
+            }
+
+            // Next month days
+            const remainingDays = 42 - (firstDayIndex + lastDayDate);
+            for (let i = 1; i <= remainingDays; i++) {
+                const dayDiv = document.createElement('div');
+                dayDiv.className = 'day other-month';
+                dayDiv.textContent = i;
+                daysContainer.appendChild(dayDiv);
+            }
+
+            // Update today info
+            const todayDay = today.getDate();
+            const todayMonth = burmeseMonths[today.getMonth()];
+            const todayYear = today.getFullYear();
+            const todayDayName = burmeseDays[today.getDay()];
+            document.getElementById('todayDate').textContent =
+                `${todayDayName}, ${todayDay} ${todayMonth} ${todayYear}`;
+        }
+
+        function previousMonth() {
+            currentMonth--;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            renderCalendar();
+        }
+
+        function nextMonth() {
+            currentMonth++;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
+            renderCalendar();
+        }
+
+        renderCalendar();
+    </script>
+</body>
+</html>

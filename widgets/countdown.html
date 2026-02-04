@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown Timer - အချိန်ရေတွက်စက်</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .countdown-container {
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 70px;
+            border: 3px solid #000000;
+            box-shadow: 12px 12px 0px #000000;
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .title {
+            font-size: 1.8em;
+            color: #000000;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .event-name {
+            font-size: 1.3em;
+            color: #000000;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .countdown-item {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 3px solid #000000;
+            padding: 25px;
+            color: #000000;
+        }
+
+        .countdown-value {
+            font-size: 3em;
+            font-weight: bold;
+            display: block;
+            color: #000000;
+        }
+
+        .countdown-label {
+            font-size: 0.9em;
+            margin-top: 12px;
+            color: #666666;
+        }
+
+        .edit-section {
+            margin-top: 40px;
+            padding-top: 35px;
+            border-top: 3px solid #000000;
+        }
+
+        .input-group {
+            margin: 20px 0;
+        }
+
+        .input-group label {
+            display: block;
+            color: #000000;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px;
+            border: 3px solid #000000;
+            border-radius: 12px;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            background: #000000;
+            color: #ffffff;
+        }
+
+        .btn {
+            background: #ffffff;
+            color: #000000;
+            border: 3px solid #000000;
+            padding: 14px 35px;
+            border-radius: 16px;
+            font-size: 1em;
+            cursor: pointer;
+            margin: 12px 8px;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: #000000;
+            color: #ffffff;
+            transform: scale(1.05);
+        }
+
+        .message {
+            font-size: 2em;
+            color: #000000;
+            font-weight: bold;
+            padding: 50px;
+        }
+
+        @media (max-width: 600px) {
+            .countdown-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .countdown-value {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="countdown-container">
+        <div class="title">⏳ အချိန်ရေတွက်စက်</div>
+        <div class="event-name" id="eventName">သင့်ပွဲသဘင်</div>
+
+        <div id="countdownDisplay">
+            <div class="countdown-grid">
+                <div class="countdown-item">
+                    <span class="countdown-value" id="days">0</span>
+                    <span class="countdown-label">ရက်</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="hours">0</span>
+                    <span class="countdown-label">နာရီ</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="minutes">0</span>
+                    <span class="countdown-label">မိနစ်</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="seconds">0</span>
+                    <span class="countdown-label">စက္ကန့်</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="finishedMessage" style="display: none;">
+            <div class="message">🎉 အချိန်ရောက်ပြီ! 🎉</div>
+        </div>
+
+        <div class="edit-section">
+            <div class="input-group">
+                <label>ပွဲသဘင်အမည်</label>
+                <input type="text" id="eventNameInput" placeholder="ဥပမာ: မွေးနေ့" value="သင့်ပွဲသဘင်">
+            </div>
+            <div class="input-group">
+                <label>ပြုလုပ်မည့်ရက်စွဲ</label>
+                <input type="datetime-local" id="targetDate">
+            </div>
+            <button class="btn" onclick="setCountdown()">✓ သတ်မှတ်မည်</button>
+            <button class="btn" onclick="resetCountdown()">🔄 ပြန်လည်သတ်မှတ်မည်</button>
+        </div>
+    </div>
+
+    <script>
+        let targetDate = null;
+        let countdownInterval = null;
+
+        // Set default date to 30 days from now
+        const defaultDate = new Date();
+        defaultDate.setDate(defaultDate.getDate() + 30);
+        document.getElementById('targetDate').value =
+            defaultDate.toISOString().slice(0, 16);
+
+        function updateCountdown() {
+            if (!targetDate) return;
+
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                document.getElementById('countdownDisplay').style.display = 'none';
+                document.getElementById('finishedMessage').style.display = 'block';
+                clearInterval(countdownInterval);
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+
+        function setCountdown() {
+            const dateInput = document.getElementById('targetDate').value;
+            const eventNameInput = document.getElementById('eventNameInput').value;
+
+            if (!dateInput) {
+                alert('ရက်စွဲ ရွေးချယ်ပါ');
+                return;
+            }
+
+            targetDate = new Date(dateInput).getTime();
+            document.getElementById('eventName').textContent = eventNameInput || 'သင့်ပွဲသဘင်';
+
+            document.getElementById('countdownDisplay').style.display = 'block';
+            document.getElementById('finishedMessage').style.display = 'none';
+
+            // Clear previous interval
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+
+            // Start countdown
+            updateCountdown();
+            countdownInterval = setInterval(updateCountdown, 1000);
+        }
+
+        function resetCountdown() {
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+
+            targetDate = null;
+            document.getElementById('days').textContent = '0';
+            document.getElementById('hours').textContent = '00';
+            document.getElementById('minutes').textContent = '00';
+            document.getElementById('seconds').textContent = '00';
+            document.getElementById('eventName').textContent = 'သင့်ပွဲသဘင်';
+            document.getElementById('eventNameInput').value = 'သင့်ပွဲသဘင်';
+
+            const defaultDate = new Date();
+            defaultDate.setDate(defaultDate.getDate() + 30);
+            document.getElementById('targetDate').value =
+                defaultDate.toISOString().slice(0, 16);
+
+            document.getElementById('countdownDisplay').style.display = 'block';
+            document.getElementById('finishedMessage').style.display = 'none';
+        }
+
+        // Auto-start with default date
+        setCountdown();
+    </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "burmese-notion-widgets",
+  "version": "1.0.0",
+  "description": "A collection of Notion widgets with Burmese language support",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "start": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "notion",
+    "widgets",
+    "burmese",
+    "myanmar",
+    "productivity"
+  ],
+  "author": "Bhone",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/burmese-notion-widgets"
+  }
+}

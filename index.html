@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burmese Notion Widgets - မြန်မာ Notion ဝစ်ဂျက်များ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+            padding: 60px 40px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: #000000;
+            padding: 80px 40px;
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            font-weight: 600;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: #666666;
+            font-weight: 400;
+        }
+
+        .intro {
+            background: #000000;
+            color: #ffffff;
+            border-radius: 24px;
+            padding: 60px;
+            margin: 60px 0;
+            border: 1px solid #000000;
+        }
+
+        .intro h2 {
+            color: #ffffff;
+            margin-bottom: 25px;
+            font-size: 2em;
+            font-weight: 600;
+        }
+
+        .intro p {
+            line-height: 2;
+            color: #e0e0e0;
+            font-size: 1.15em;
+        }
+
+        .widgets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin: 80px 0;
+        }
+
+        .widget-card {
+            background: #ffffff;
+            border: 2px solid #000000;
+            border-radius: 24px;
+            padding: 50px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .widget-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 8px 8px 0px #000000;
+        }
+
+        .widget-card h3 {
+            color: #000000;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            font-weight: 600;
+        }
+
+        .widget-card p {
+            color: #666666;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+
+        .widget-preview {
+            background: #f8f8f8;
+            border-radius: 16px;
+            padding: 40px;
+            margin: 30px 0;
+            min-height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #e0e0e0;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #000000;
+            color: #ffffff;
+            padding: 16px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            border: 2px solid #000000;
+        }
+
+        .btn:hover {
+            background: #ffffff;
+            color: #000000;
+        }
+
+        .instructions {
+            background: #f8f8f8;
+            border-radius: 24px;
+            padding: 60px;
+            margin: 80px 0;
+            border: 1px solid #e0e0e0;
+        }
+
+        .instructions h2 {
+            color: #000000;
+            margin-bottom: 30px;
+            font-size: 2em;
+            font-weight: 600;
+        }
+
+        .instructions ol {
+            margin-left: 30px;
+            line-height: 2.2;
+        }
+
+        .instructions li {
+            margin: 20px 0;
+            color: #333333;
+            font-size: 1.05em;
+        }
+
+        .instructions code {
+            background: #ffffff;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            color: #000000;
+            border: 1px solid #e0e0e0;
+        }
+
+        footer {
+            text-align: center;
+            color: #666666;
+            padding: 60px 40px;
+            margin-top: 80px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .emoji {
+            font-size: 2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🇲🇲 Burmese Notion Widgets</h1>
+            <p class="subtitle">မြန်မာဘာသာဖြင့် Notion အတွက် ဝစ်ဂျက်များ</p>
+        </header>
+
+        <div class="intro">
+            <h2>ကြိုဆိုပါတယ်! 👋</h2>
+            <p>
+                Burmese Notion Widgets က မြန်မာဘာသာစကားဖြင့် Notion အသုံးပြုသူများအတွက်
+                အထူးပြုလုပ်ထားသော widget များစုစည်းမှုတစ်ခုဖြစ်ပါတယ်။ နာရီ၊ ပြက္ခဒိန်၊
+                စိတ်ဓာတ်မြှင့်တင်ပေးသော စကားစုများ၊ အလှဆင်ဒီဇိုင်းများ နှင့် အခြားသော widget များကို
+                လွယ်ကူစွా သင့် Notion စာမျက်နှာများတွင် ထည့်သွင်းအသုံးပြုနိုင်ပါတယ်။
+            </p>
+        </div>
+
+        <div class="widgets-grid">
+            <div class="widget-card" onclick="window.open('widgets/digital-clock.html', '_blank')">
+                <h3>⏰ ဒစ်ဂျစ်တယ်နာရီ</h3>
+                <p>မြန်မာစံတော်ချိန်ဖြင့် လှပသော ဒစ်ဂျစ်တယ်နာရီ</p>
+                <div class="widget-preview">
+                    <span style="font-size: 2em; font-weight: bold; color: #000000;">12:30:45</span>
+                </div>
+                <a href="widgets/digital-clock.html" class="btn" target="_blank">Widget ကြည့်ရန်</a>
+            </div>
+
+            <div class="widget-card" onclick="window.open('widgets/analog-clock.html', '_blank')">
+                <h3>🕐 ရိုးရာနာရီ</h3>
+                <p>မြန်မာဂဏန်းများဖြင့် လှပသော ရိုးရာပုံစံနာရီ</p>
+                <div class="widget-preview">
+                    <span class="emoji">🕐</span>
+                </div>
+                <a href="widgets/analog-clock.html" class="btn" target="_blank">Widget ကြည့်ရန်</a>
+            </div>
+
+            <div class="widget-card" onclick="window.open('widgets/quotes.html', '_blank')">
+                <h3>💭 မြန်မာစကားပုံများ</h3>
+                <p>စိတ်ဓာတ်မြှင့်တင်ပေးသော မြန်မာစကားပုံများ နှင့် နိမိတ်လက္ခဏာများ</p>
+                <div class="widget-preview">
+                    <span style="font-style: italic; color: #333;">ဆယ်တန်ခိုင်နှင့် မိန်းမရေ ခိုင်ခိုင်မာမာ</span>
+                </div>
+                <a href="widgets/quotes.html" class="btn" target="_blank">Widget ကြည့်ရန်</a>
+            </div>
+
+            <div class="widget-card" onclick="window.open('widgets/calendar.html', '_blank')">
+                <h3>📅 မြန်မာပြက္ခဒိန်</h3>
+                <p>မြန်မာနှစ်၊ လ၊ ရက်များပါ၀င်သော ပြက္ခဒိန်</p>
+                <div class="widget-preview">
+                    <span class="emoji">📅</span>
+                </div>
+                <a href="widgets/calendar.html" class="btn" target="_blank">Widget ကြည့်ရန်</a>
+            </div>
+
+            <div class="widget-card" onclick="window.open('widgets/countdown.html', '_blank')">
+                <h3>⏳ အချိန်ရေတွက်စက်</h3>
+                <p>အရောက်ရှိသည်အထိ အချိန်ရေတွက်ပြပေးသော widget</p>
+                <div class="widget-preview">
+                    <span style="font-size: 1.5em; color: #000000; font-weight: 600;">⏳ 10 ရက်</span>
+                </div>
+                <a href="widgets/countdown.html" class="btn" target="_blank">Widget ကြည့်ရန်</a>
+            </div>
+
+            <div class="widget-card" onclick="window.open('widgets/decorative.html', '_blank')">
+                <h3>🎨 အလှဆင်ဒီဇိုင်းများ</h3>
+                <p>မြန်မာရိုးရာပုံစံများဖြင့် လှပသော ဒီဇိုင်းများ</p>
+                <div class="widget-preview">
+                    <span class="emoji">🎨✨</span>
+                </div>
+                <a href="widgets/decorative.html" class="btn" target="_blank">Widget ကြည့်ရန်</a>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h2>📖 အသုံးပြုပုံ လမ်းညွှန်</h2>
+            <ol>
+                <li>သင်လိုချင်သော widget တစ်ခုကို ရွေးချယ်ပါ</li>
+                <li>Widget စာမျက်နှာ၏ URL ကို copy ကူးယူပါ</li>
+                <li>သင့် Notion စာမျက်နှာကို ဖွင့်ပါ</li>
+                <li><code>/embed</code> ဟု ရိုက်ထည့်ပြီး Enter နှိပ်ပါ</li>
+                <li>Widget URL ကို paste ကပ်ထည့်ပြီး <strong>Embed link</strong> ကို နှိပ်ပါ</li>
+                <li>Widget အရွယ်အစားကို သင့်တော်သလို ချိန်ညှိပါ</li>
+            </ol>
+            <br>
+            <p style="color: #666;">
+                <strong>💡 အကြံပြုချက်:</strong> Widget အများစုမှာ URL parameters များဖြင့်
+                အရောင်၊ အရွယ်အစား၊ စာလုံးပုံစံများကို ပြောင်းလဲနိုင်ပါတယ်။
+            </p>
+        </div>
+
+        <footer>
+            <p>Made with ❤️ for Myanmar Notion Community</p>
+            <p>🇲🇲 Free & Open Source</p>
+        </footer>
+    </div>
+
+    <script>
+        // Prevent card click when clicking on link
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+        });
+    </script>
+</body>
+</html>

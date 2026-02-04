@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock - ဒစ်ဂျစ်တယ်နာရီ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 60px;
+        }
+
+        .clock-container {
+            background: #ffffff;
+            border: 3px solid #000000;
+            border-radius: 32px;
+            padding: 80px 100px;
+            text-align: center;
+            box-shadow: 12px 12px 0px #000000;
+        }
+
+        .title {
+            color: #000000;
+            font-size: 1.8em;
+            margin-bottom: 40px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .time {
+            font-size: 5em;
+            font-weight: 700;
+            color: #000000;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 8px;
+            margin: 40px 0;
+        }
+
+        .date {
+            font-size: 1.5em;
+            color: #666666;
+            margin-top: 30px;
+            font-weight: 500;
+        }
+
+        .day {
+            font-size: 1.3em;
+            color: #000000;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+
+        .ampm {
+            display: inline-block;
+            background: #000000;
+            color: #ffffff;
+            padding: 10px 24px;
+            border-radius: 12px;
+            font-size: 1em;
+            margin-top: 30px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 600px) {
+            .time {
+                font-size: 3em;
+                letter-spacing: 4px;
+            }
+            .clock-container {
+                padding: 50px 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="clock-container">
+        <div class="title">⏰ မြန်မာစံတော်ချိန်</div>
+        <div class="time" id="time">00:00:00</div>
+        <div class="date" id="date"></div>
+        <div class="day" id="day"></div>
+        <div class="ampm" id="ampm"></div>
+    </div>
+
+    <script>
+        const burmeseMonths = [
+            'ဇန်နဝါရီ', 'ဖေဖော်ဝါရီ', 'မတ်', 'ဧပြီ', 'မေ', 'ဇွန်',
+            'ဇူလိုင်', 'သြဂုတ်', 'စက်တင်ဘာ', 'အောက်တိုဘာ', 'နိုဝင်ဘာ', 'ဒီဇင်ဘာ'
+        ];
+
+        const burmeseDays = [
+            'တနင်္ဂနွေ', 'တနင်္လာ', 'အင်္ဂါ', 'ဗုဒ္ဓဟူး', 'ကြာသပတေး', 'သောကြာ', 'စနေ'
+        ];
+
+        function updateClock() {
+            const now = new Date();
+
+            // Time
+            let hours = now.getHours();
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+
+            // AM/PM
+            const ampm = hours >= 12 ? 'နေ့လည်' : 'နံနက်';
+
+            // Convert to 12-hour format
+            hours = hours % 12;
+            hours = hours ? hours : 12; // 0 should be 12
+            hours = String(hours).padStart(2, '0');
+
+            // Update time
+            document.getElementById('time').textContent = `${hours}:${minutes}:${seconds}`;
+
+            // Update date
+            const day = now.getDate();
+            const month = burmeseMonths[now.getMonth()];
+            const year = now.getFullYear();
+            document.getElementById('date').textContent = `${day} ${month} ${year}`;
+
+            // Update day
+            const dayName = burmeseDays[now.getDay()];
+            document.getElementById('day').textContent = dayName;
+
+            // Update AM/PM
+            document.getElementById('ampm').textContent = ampm;
+        }
+
+        // Update clock immediately and then every second
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+</html>

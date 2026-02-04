@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analog Clock - ရိုးရာနာရီ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 60px;
+        }
+
+        .clock-wrapper {
+            background: #ffffff;
+            border: 3px solid #000000;
+            border-radius: 32px;
+            padding: 60px;
+            box-shadow: 12px 12px 0px #000000;
+            text-align: center;
+        }
+
+        .title {
+            color: #000000;
+            font-size: 1.8em;
+            margin-bottom: 50px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .clock {
+            width: 350px;
+            height: 350px;
+            border: 4px solid #000000;
+            border-radius: 50%;
+            position: relative;
+            background: #ffffff;
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.05);
+        }
+
+        .clock::before {
+            content: '';
+            width: 20px;
+            height: 20px;
+            background: #000000;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 100;
+        }
+
+        .number {
+            position: absolute;
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #000000;
+        }
+
+        .hand {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom center;
+            background: #000000;
+            border-radius: 10px;
+        }
+
+        .hour-hand {
+            width: 8px;
+            height: 90px;
+            margin-left: -4px;
+            background: #000000;
+        }
+
+        .minute-hand {
+            width: 6px;
+            height: 120px;
+            margin-left: -3px;
+            background: #000000;
+        }
+
+        .second-hand {
+            width: 3px;
+            height: 140px;
+            margin-left: -1.5px;
+            background: #666666;
+        }
+
+        .date-display {
+            margin-top: 40px;
+            font-size: 1.2em;
+            color: #666666;
+            font-weight: 500;
+        }
+
+        @media (max-width: 600px) {
+            .clock {
+                width: 280px;
+                height: 280px;
+            }
+            .hour-hand {
+                height: 70px;
+            }
+            .minute-hand {
+                height: 95px;
+            }
+            .second-hand {
+                height: 110px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="clock-wrapper">
+        <div class="title">🕐 မြန်မာရိုးရာနာရီ</div>
+        <div class="clock" id="clock">
+            <div class="hand hour-hand" id="hour"></div>
+            <div class="hand minute-hand" id="minute"></div>
+            <div class="hand second-hand" id="second"></div>
+        </div>
+        <div class="date-display" id="dateDisplay"></div>
+    </div>
+
+    <script>
+        const burmeseNumbers = ['၁၂', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉', '၁၀', '၁၁'];
+        const burmeseMonths = [
+            'ဇန်နဝါရီ', 'ဖေဖော်ဝါရီ', 'မတ်', 'ဧပြီ', 'မေ', 'ဇွန်',
+            'ဇူလိုင်', 'သြဂုတ်', 'စက်တင်ဘာ', 'အောက်တိုဘာ', 'နိုဝင်ဘာ', 'ဒီဇင်ဘာ'
+        ];
+        const burmeseDays = [
+            'တနင်္ဂနွေ', 'တနင်္လာ', 'အင်္ဂါ', 'ဗုဒ္ဓဟူး', 'ကြာသပတေး', 'သောကြာ', 'စနေ'
+        ];
+
+        // Create clock numbers
+        const clock = document.getElementById('clock');
+        const radius = 140;
+
+        burmeseNumbers.forEach((num, index) => {
+            const angle = (index * 30 - 90) * (Math.PI / 180);
+            const x = radius + radius * 0.78 * Math.cos(angle);
+            const y = radius + radius * 0.78 * Math.sin(angle);
+
+            const numberDiv = document.createElement('div');
+            numberDiv.className = 'number';
+            numberDiv.textContent = num;
+            numberDiv.style.left = `${x}px`;
+            numberDiv.style.top = `${y}px`;
+            numberDiv.style.transform = 'translate(-50%, -50%)';
+
+            clock.appendChild(numberDiv);
+        });
+
+        function updateClock() {
+            const now = new Date();
+            const hours = now.getHours() % 12;
+            const minutes = now.getMinutes();
+            const seconds = now.getSeconds();
+
+            const hourDeg = (hours * 30) + (minutes * 0.5);
+            const minuteDeg = (minutes * 6) + (seconds * 0.1);
+            const secondDeg = seconds * 6;
+
+            document.getElementById('hour').style.transform = `rotate(${hourDeg}deg)`;
+            document.getElementById('minute').style.transform = `rotate(${minuteDeg}deg)`;
+            document.getElementById('second').style.transform = `rotate(${secondDeg}deg)`;
+
+            // Update date
+            const day = now.getDate();
+            const month = burmeseMonths[now.getMonth()];
+            const year = now.getFullYear();
+            const dayName = burmeseDays[now.getDay()];
+            document.getElementById('dateDisplay').textContent = `${dayName}, ${day} ${month} ${year}`;
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+</html>

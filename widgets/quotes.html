@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burmese Quotes - မြန်မာစကားပုံများ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .quote-container {
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 70px;
+            max-width: 700px;
+            border: 3px solid #000000;
+            box-shadow: 12px 12px 0px #000000;
+            text-align: center;
+            position: relative;
+        }
+
+        .quote-icon {
+            font-size: 3em;
+            color: #000000;
+            margin-bottom: 30px;
+        }
+
+        .quote-text {
+            font-size: 1.8em;
+            color: #000000;
+            line-height: 1.8;
+            font-weight: 500;
+            margin: 40px 0;
+            font-style: italic;
+        }
+
+        .quote-category {
+            display: inline-block;
+            background: #ffffff;
+            color: #000000;
+            padding: 10px 25px;
+            border-radius: 16px;
+            border: 2px solid #000000;
+            font-size: 0.9em;
+            margin-top: 30px;
+        }
+
+        .refresh-btn {
+            margin-top: 40px;
+            padding: 14px 35px;
+            background: #ffffff;
+            border: 3px solid #000000;
+            color: #000000;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .refresh-btn:hover {
+            background: #000000;
+            color: #ffffff;
+            transform: scale(1.05);
+        }
+
+        .quote-marks {
+            font-size: 4em;
+            color: rgba(0, 0, 0, 0.1);
+            position: absolute;
+            font-family: Georgia, serif;
+        }
+
+        .quote-marks.open {
+            top: 20px;
+            left: 20px;
+        }
+
+        .quote-marks.close {
+            bottom: 20px;
+            right: 20px;
+            transform: rotate(180deg);
+        }
+
+        @media (max-width: 600px) {
+            .quote-container {
+                padding: 30px 25px;
+            }
+            .quote-text {
+                font-size: 1.3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="quote-container">
+        <div class="quote-marks open">"</div>
+        <div class="quote-marks close">"</div>
+
+        <div class="quote-icon">💭</div>
+        <div class="quote-text" id="quoteText"></div>
+        <div class="quote-category" id="quoteCategory"></div>
+
+        <button class="refresh-btn" onclick="changeQuote()">🔄 အသစ်ပြောင်းရန်</button>
+    </div>
+
+    <script>
+        const quotes = [
+            {
+                text: "ဆယ်တန်ခိုင်နှင့် မိန်းမရေ ခိုင်ခိုင်မာမာ",
+                category: "စကားပုံ"
+            },
+            {
+                text: "သူတော်ကောင်းနှင့်ပေါင်းလျှင် ယောက်ျားကောင်း သူယုတ်နှင့်ပေါင်းလျှင် ယောက်ျားယုတ်",
+                category: "စကားပုံ"
+            },
+            {
+                text: "ငယ်စဉ်ပညာ အိုလျှင်ရွှေ",
+                category: "စကားပုံ"
+            },
+            {
+                text: "ကြိုးစားမှု သည် အောင်မြင်မှု ၏ သော့ချက်",
+                category: "စိတ်ဓာတ်မြှင့်တင်ချက်"
+            },
+            {
+                text: "စိတ်ရှည်သူသည် ရွှေတူးသူ",
+                category: "စကားပုံ"
+            },
+            {
+                text: "အမှားမှ သင်ခန်းစာ ယူတတ်သူသည် အမြဲအောင်မြင်သူ",
+                category: "စိတ်ဓာတ်မြှင့်တင်ချက်"
+            },
+            {
+                text: "ကြိုးစားချင်း ရည်မှန်းချက် အမြဲရှိစေ",
+                category: "စိတ်ဓာတ်မြှင့်တင်ချက်"
+            },
+            {
+                text: "စိုးစိုးရိမ်ရိမ် မဖြစ်တတ် တည်တည်ငြိမ်ငြိမ် ဖြစ်တတ်",
+                category: "စကားပုံ"
+            },
+            {
+                text: "မေတ္တာတရားသည် အားလုံးကို အနိုင်ယူ၏",
+                category: "ဗုဒ္ဓဘာသာ"
+            },
+            {
+                text: "လူကြီးမင်း၏ သွန်သင်ချက်ကို နားထောင်လျှင် အောင်မြင်မှု ရရှိလိမ့်မည်",
+                category: "စကားပုံ"
+            },
+            {
+                text: "အချိန်သည် ရွှေထက် အဖိုးတန်၏",
+                category: "စကားပုံ"
+            },
+            {
+                text: "စေတနာ ကောင်းမှ ကံကောင်း",
+                category: "ဗုဒ္ဓဘာသာ"
+            },
+            {
+                text: "ယနေ့ လုပ်ရမည့်အလုပ်ကို မနက်ဖြန် မှ မလုပ်နှင့်",
+                category: "စိတ်ဓာတ်မြှင့်တင်ချက်"
+            },
+            {
+                text: "ပညာသည် အလင်း၊ မသိခြင်းသည် အမှောင်",
+                category: "စကားပုံ"
+            },
+            {
+                text: "ကျန်းမာရေးသည် ပဋိညာဉ်ပထမ",
+                category: "စကားပုံ"
+            },
+            {
+                text: "ရိုးသားမှု သည် အကောင်းမွန်ဆုံးသော မူဝါဒ",
+                category: "စိတ်ဓာတ်မြှင့်တင်ချက်"
+            },
+            {
+                text: "အလုပ်ကြိုးစား၊ အကျင့်ပြောင်းလဲ၊ အမြဲတိုးတက်",
+                category: "စိတ်ဓာတ်မြှင့်တင်ချက်"
+            },
+            {
+                text: "လက်ရှိ အခိုက်အတန့်ကို အများဆုံး အသုံးချပါ",
+                category: "စိတ်ဓာတ်မြှင့်တင်ချက်"
+            },
+            {
+                text: "သတိရှိလျှင် ဘေးအန္တရာယ် လွတ်မြောက်၏",
+                category: "ဗုဒ္ဓဘာသာ"
+            },
+            {
+                text: "ပျော်ရွှင်သော စိတ်ထားသည် ကျန်းမာရေး ၏ အခြေခံ",
+                category: "စိတ်ဓာတ်မြှင့်တင်ချက်"
+            }
+        ];
+
+        let currentQuoteIndex = 0;
+
+        function displayQuote(index) {
+            const quote = quotes[index];
+            document.getElementById('quoteText').textContent = quote.text;
+            document.getElementById('quoteCategory').textContent = quote.category;
+        }
+
+        function changeQuote() {
+            currentQuoteIndex = Math.floor(Math.random() * quotes.length);
+            displayQuote(currentQuoteIndex);
+        }
+
+        // Display a random quote on load
+        changeQuote();
+
+        // Auto-change quote every 30 seconds
+        setInterval(changeQuote, 30000);
+    </script>
+</body>
+</html>
